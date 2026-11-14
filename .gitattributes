@@ -1,0 +1,5 @@
+# Windows scripts keep Windows line endings; everything else is normalized.
+*.bat text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.html text eol=lf

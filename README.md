@@ -9,6 +9,9 @@ with `index.html` at the top of the repo. This `index.html` isn't written by han
 from the game's project folder (`captains-count`, next to this one), and it has the whole game
 inside it: code, your drawings and all your recordings (a few MB).
 
+**Play it at https://amdelaney95-ux.github.io/Captain-s-Count-PWA/** (this repository is
+`amdelaney95-ux/Captain-s-Count-PWA`).
+
 ---
 
 ## Setup (once, about 5 minutes)
@@ -30,7 +33,8 @@ or paste a different address).
   **Save**.
 
 The first upload may open a browser window to sign in to GitHub. A minute or two later the game
-is live at `https://amdelaney95-ux.github.io/Captains-Count/`.
+is live at `https://amdelaney95-ux.github.io/<repository name>/`: for this one,
+`https://amdelaney95-ux.github.io/Captain-s-Count-PWA/`.
 
 ### Install it on the computer
 

@@ -26,6 +26,9 @@ def png_size(path):
 # --- files ---
 manifest = json.load(open(os.path.join(ROOT, 'manifest.webmanifest'), encoding='utf-8'))
 check(manifest['name'] == "Captain's Count" and manifest['display'] == 'standalone', 'manifest: name and display')
+# No "id": then the app's id is its own address. "id": "./" means the root of amdelaney95-ux.github.io,
+# which would give every app there the same id, so a device could only install one of them.
+check('id' not in manifest or (manifest['id'].startswith('/') and manifest['id'] != '/'), 'manifest: no id shared with the other apps on the site')
 for icon in manifest['icons']:
     w, h = png_size(os.path.join(ROOT, icon['src']))
     check(f'{w}x{h}' == icon['sizes'], f"icon {icon['src']} is {icon['sizes']}")
@@ -65,6 +68,10 @@ with sync_playwright() as p:
 
     page.goto(URL)
     wait_scene(page, 'Title')
+    # Chrome's id for the installed app: this game's own address, not the site's root, which every
+    # app on amdelaney95-ux.github.io shares (one device could then install only one of them)
+    app_id = ctx.new_cdp_session(page).send('Page.getAppId').get('appId') or ''
+    check(app_id.startswith(URL), f'Chrome gives it its own app id ({app_id})')
     page.screenshot(path=os.path.join(SHOTS, '1-title.png'))
     check(True, 'game starts at /Captains-Count/ and shows the title screen')
     size = page.eval_on_selector('#game canvas', 'c => { const r = c.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }')

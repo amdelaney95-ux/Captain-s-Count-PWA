@@ -2,7 +2,6 @@
   "name": "Captain's Count",
   "short_name": "Captain's Count",
   "description": "A counting game: count your crew, beat the monsters, build the rocket.",
-  "id": "./",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
